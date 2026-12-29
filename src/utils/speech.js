@@ -3,28 +3,21 @@ import { Platform } from 'react-native';
 
 let cachedVoices = [];
 let indianEnVoiceId = null;
-let marathiVoiceId = null;
+let hindiVoiceId = null;
 
 // Search for the best voice identifier
 const findBestVoice = (voices = [], langCode = 'en') => {
   if (!voices || voices.length === 0) return null;
 
-  if (langCode === 'mr' || langCode === 'mr-IN') {
-    // 1. Marathi
-    let v = voices.find((x) => {
-      const l = (x.language || x.lang || '').toLowerCase().replace('_', '-');
-      const n = (x.name || '').toLowerCase();
-      return l === 'mr-in' || l.startsWith('mr') || n.includes('marathi');
-    });
+  if (langCode === 'hi' || langCode === 'hi-IN') {
+    // 1. Lekha (macOS native hi-IN voice)
+    let v = voices.find((x) => (x.name || '').toLowerCase().includes('lekha'));
     if (v) return v.identifier || v.voiceURI || v.name;
-    // 2. Lekha (macOS Indic)
-    v = voices.find((x) => (x.name || '').toLowerCase().includes('lekha'));
-    if (v) return v.identifier || v.voiceURI || v.name;
-    // 3. Hindi fallback
+    // 2. Any Hindi language code (hi-IN / hi_IN / hi)
     v = voices.find((x) => {
       const l = (x.language || x.lang || '').toLowerCase().replace('_', '-');
       const n = (x.name || '').toLowerCase();
-      return l === 'hi-in' || l.startsWith('hi') || n.includes('hindi');
+      return l === 'hi-in' || l.startsWith('hi') || n.includes('hindi') || n.includes('हिन्दी');
     });
     return v ? (v.identifier || v.voiceURI || v.name) : null;
   }
@@ -33,7 +26,7 @@ const findBestVoice = (voices = [], langCode = 'en') => {
   // 1. Rishi (macOS native en-IN)
   let v = voices.find((x) => (x.name || '').toLowerCase().includes('rishi'));
   if (v) return v.identifier || v.voiceURI || v.name;
-  // 2. Veena
+  // 2. Veena (iOS/macOS en-IN)
   v = voices.find((x) => (x.name || '').toLowerCase().includes('veena'));
   if (v) return v.identifier || v.voiceURI || v.name;
   // 3. Any en-IN language code
@@ -42,7 +35,7 @@ const findBestVoice = (voices = [], langCode = 'en') => {
     return l === 'en-in' || l.startsWith('en-in');
   });
   if (v) return v.identifier || v.voiceURI || v.name;
-  // 4. Any voice with India in the name
+  // 4. Any voice with India/Indian in the name
   v = voices.find((x) => {
     const n = (x.name || '').toLowerCase();
     return n.includes('india') || n.includes('indian');
@@ -57,7 +50,7 @@ const initVoices = async () => {
     if (voices && voices.length > 0) {
       cachedVoices = voices;
       indianEnVoiceId = findBestVoice(voices, 'en');
-      marathiVoiceId = findBestVoice(voices, 'mr');
+      hindiVoiceId = findBestVoice(voices, 'hi');
     }
   } catch (e) {}
 };
@@ -73,9 +66,9 @@ if (Platform.OS === 'web' && typeof window !== 'undefined' && window.speechSynth
 }
 
 /**
- * Speaks text using authentic Indian English ('en-IN') or Marathi ('mr-IN') accent
+ * Speaks text using authentic Indian English ('en-IN') or Hindi ('hi-IN') accent
  * @param {string} text - text to speak
- * @param {string} language - 'en' (defaults to en-IN) or 'mr' (mr-IN)
+ * @param {string} language - 'en' (defaults to en-IN) or 'hi' (hi-IN)
  * @param {Function} onDone - callback invoked when speech ends
  */
 export const speakText = (text, language = 'en', onDone = null) => {
@@ -94,9 +87,9 @@ export const speakText = (text, language = 'en', onDone = null) => {
       }
     }
 
-    const isMarathi = language === 'mr' || language === 'mr-IN';
-    const langCode = isMarathi ? 'mr-IN' : 'en-IN';
-    const voiceId = isMarathi ? marathiVoiceId : indianEnVoiceId;
+    const isHindi = language === 'hi' || language === 'hi-IN';
+    const langCode = isHindi ? 'hi-IN' : 'en-IN';
+    const voiceId = isHindi ? hindiVoiceId : indianEnVoiceId;
 
     const options = {
       language: langCode,
@@ -122,8 +115,8 @@ export const speakText = (text, language = 'en', onDone = null) => {
 };
 
 /**
- * Reads number spellings letter-by-letter, then word, then digit:
- * e.g. "T, H, R, E, E ... Three, 3"
+ * Reads number spellings letter-by-letter, then digit:
+ * e.g. "T, H, R, E, E ... 3"
  */
 export const speakSpelling = (number, word, onDone = null) => {
   const cleanWord = (word || String(number))
@@ -132,7 +125,6 @@ export const speakSpelling = (number, word, onDone = null) => {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Spell out letter-by-letter clearly: "T, H, R, E, E"
   const letters = cleanWord
     .toUpperCase()
     .replace(/[^A-Z ]/g, '')
@@ -140,7 +132,6 @@ export const speakSpelling = (number, word, onDone = null) => {
     .map((c) => (c === ' ' ? '...' : c))
     .join(', ');
 
-  // Spelling + Number (No repetition!): e.g. "T, H, R, E, E ... 3" (spells out, then says Three!)
   const text = `${letters} ... ${number}`;
   speakText(text, 'en', onDone);
 };

@@ -3,7 +3,7 @@
 **Last updated:** December 2026  
 **Package Name:** `com.anant.foraditi`
 
-"Magic Slate - Learn & Trace" (developed by Anant Wagh / Tech Sprout IT) is an educational preschool and early-learning application created to help children practice Marathi alphabets (मुळाक्षरे), English alphabets, numbers (1 to 100), number spellings, and interactive counting games through guided finger tracing and local device text-to-speech.
+"Magic Slate - Learn & Trace" (developed by Anant Wagh / Tech Sprout IT) is an educational preschool and early-learning application created to help children practice Hindi alphabets (वर्णमाला व बारहखड़ी), English alphabets, numbers (1 to 100), number spellings, multiplication tables, and picture vocabulary through guided finger tracing and local device text-to-speech.
 
 ---
 

@@ -7,6 +7,9 @@ import HomeScreen from './src/screens/HomeScreen';
 import AlphabetListScreen from './src/screens/AlphabetListScreen';
 import NumberListScreen from './src/screens/NumberListScreen';
 import NumberSpellingsScreen from './src/screens/NumberSpellingsScreen';
+import BarakhadiScreen from './src/screens/BarakhadiScreen';
+import TablesScreen from './src/screens/TablesScreen';
+import VocabularyScreen from './src/screens/VocabularyScreen';
 import TracingScreen from './src/screens/TracingScreen';
 import FreeDrawScreen from './src/screens/FreeDrawScreen';
 import BalloonPopGameScreen from './src/screens/BalloonPopGameScreen';
@@ -33,7 +36,7 @@ export default function App() {
     selectedItemRef.current = selectedItem;
   }, [selectedItem]);
 
-  // Load profile on startup (prompt for child's name if first launch)
+  // Load profile on startup (prompt for child's nickname if first launch)
   useEffect(() => {
     getUserProfile().then((p) => {
       if (p) {
@@ -45,6 +48,28 @@ export default function App() {
     });
   }, []);
 
+  const navigateBackFromTracing = (item) => {
+    if (item?.type === 'hindi') {
+      setCurrentScreen('hindi-list');
+    } else if (item?.type === 'english') {
+      setCurrentScreen('english-list');
+    } else if (item?.type === 'barakhadi') {
+      setCurrentScreen('barakhadi');
+    } else if (item?.type === 'vocab-hi' || item?.type === 'vocab-en') {
+      setCurrentScreen('vocabulary');
+    } else if (item?.type === 'number-spelling') {
+      setCurrentScreen('number-spellings');
+    } else if (item?.type === 'hindi-number') {
+      setCurrentScreen('numbers-list');
+      setScreenParams({ mode: 'hindi' });
+    } else if (item?.type === 'english-number') {
+      setCurrentScreen('numbers-list');
+      setScreenParams({ mode: 'english' });
+    } else {
+      setCurrentScreen('home');
+    }
+  };
+
   // Hardware Back Button Handler & Exit Confirmation
   useEffect(() => {
     const onBackPress = () => {
@@ -52,27 +77,11 @@ export default function App() {
       const item = selectedItemRef.current;
 
       if (screen === 'tracing') {
-        // Go back to the specific category list
-        if (item?.type === 'marathi') {
-          setCurrentScreen('marathi-list');
-        } else if (item?.type === 'english') {
-          setCurrentScreen('english-list');
-        } else if (item?.type === 'number-spelling') {
-          setCurrentScreen('number-spellings');
-        } else if (item?.type === 'marathi-number') {
-          setCurrentScreen('numbers-list');
-          setScreenParams({ mode: 'marathi' });
-        } else if (item?.type === 'english-number') {
-          setCurrentScreen('numbers-list');
-          setScreenParams({ mode: 'english' });
-        } else {
-          setCurrentScreen('home');
-        }
+        navigateBackFromTracing(item);
         return true;
       }
 
       if (screen !== 'home') {
-        // From any sub-screen, go back to Home
         setCurrentScreen('home');
         return true;
       }
@@ -112,24 +121,6 @@ export default function App() {
     setCurrentScreen('home');
   };
 
-  const handleBackFromTracing = () => {
-    if (selectedItem?.type === 'marathi') {
-      setCurrentScreen('marathi-list');
-    } else if (selectedItem?.type === 'english') {
-      setCurrentScreen('english-list');
-    } else if (selectedItem?.type === 'number-spelling') {
-      setCurrentScreen('number-spellings');
-    } else if (selectedItem?.type === 'marathi-number') {
-      setCurrentScreen('numbers-list');
-      setScreenParams({ mode: 'marathi' });
-    } else if (selectedItem?.type === 'english-number') {
-      setCurrentScreen('numbers-list');
-      setScreenParams({ mode: 'english' });
-    } else {
-      setCurrentScreen('home');
-    }
-  };
-
   const handleSaveProfile = async (newProfile) => {
     setChildProfile(newProfile);
     await saveUserProfile(newProfile);
@@ -149,10 +140,10 @@ export default function App() {
       );
       break;
 
-    case 'marathi-list':
+    case 'hindi-list':
       content = (
         <AlphabetListScreen
-          type="marathi"
+          type="hindi"
           onSelectLetter={handleSelectTracingItem}
           onBack={handleBackToHome}
         />
@@ -164,6 +155,15 @@ export default function App() {
         <AlphabetListScreen
           type="english"
           onSelectLetter={handleSelectTracingItem}
+          onBack={handleBackToHome}
+        />
+      );
+      break;
+
+    case 'barakhadi':
+      content = (
+        <BarakhadiScreen
+          onSelectSyllable={handleSelectTracingItem}
           onBack={handleBackToHome}
         />
       );
@@ -188,11 +188,24 @@ export default function App() {
       );
       break;
 
+    case 'tables':
+      content = <TablesScreen onBack={handleBackToHome} />;
+      break;
+
+    case 'vocabulary':
+      content = (
+        <VocabularyScreen
+          onSelectWord={handleSelectTracingItem}
+          onBack={handleBackToHome}
+        />
+      );
+      break;
+
     case 'tracing':
       content = (
         <TracingScreen
           item={selectedItem}
-          onBack={handleBackFromTracing}
+          onBack={() => navigateBackFromTracing(selectedItem)}
           childName={childName}
         />
       );

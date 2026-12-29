@@ -13,16 +13,16 @@ import { numbersData } from '../data/numbersData';
 import { speakText } from '../utils/speech';
 
 export default function NumberListScreen({ mode = 'english', onSelectNumber, onBack }) {
-  const isMarathi = mode === 'marathi';
+  const isHindi = mode === 'hindi';
   const [selectedRange, setSelectedRange] = useState('1-20');
 
   const ranges = [
-    { label: isMarathi ? '१ - २०' : '1 - 20', min: 1, max: 20, key: '1-20' },
-    { label: isMarathi ? '२१ - ४०' : '21 - 40', min: 21, max: 40, key: '21-40' },
-    { label: isMarathi ? '४१ - ६०' : '41 - 60', min: 41, max: 60, key: '41-60' },
-    { label: isMarathi ? '६१ - ८०' : '61 - 80', min: 61, max: 80, key: '61-80' },
-    { label: isMarathi ? '८१ - १००' : '81 - 100', min: 81, max: 100, key: '81-100' },
-    { label: isMarathi ? 'सर्व १-१००' : 'All 1-100', min: 1, max: 100, key: 'all' },
+    { label: isHindi ? '१ - २०' : '1 - 20', min: 1, max: 20, key: '1-20' },
+    { label: isHindi ? '२१ - ४०' : '21 - 40', min: 21, max: 40, key: '21-40' },
+    { label: isHindi ? '४१ - ६०' : '41 - 60', min: 41, max: 60, key: '41-60' },
+    { label: isHindi ? '६१ - ८०' : '61 - 80', min: 61, max: 80, key: '61-80' },
+    { label: isHindi ? '८१ - १००' : '81 - 100', min: 81, max: 100, key: '81-100' },
+    { label: isHindi ? 'सभी १-१००' : 'All 1-100', min: 1, max: 100, key: 'all' },
   ];
 
   const currentRangeObj = ranges.find((r) => r.key === selectedRange) || ranges[0];
@@ -31,26 +31,26 @@ export default function NumberListScreen({ mode = 'english', onSelectNumber, onB
   );
 
   const handleCardPress = (item, index) => {
-    const displayChar = isMarathi ? item.marathiDisplay : item.englishDisplay;
+    const displayChar = isHindi ? item.hindiDisplay : item.englishDisplay;
 
     onSelectNumber({
       ...item,
       displayChar,
-      type: isMarathi ? 'marathi-number' : 'english-number',
-      name: isMarathi ? item.marathiName : item.englishName,
+      type: isHindi ? 'hindi-number' : 'english-number',
+      name: isHindi ? item.hindiName : item.englishName,
       itemsList: filteredData.map((d) => ({
         ...d,
-        displayChar: isMarathi ? d.marathiDisplay : d.englishDisplay,
-        type: isMarathi ? 'marathi-number' : 'english-number',
-        name: isMarathi ? d.marathiName : d.englishName,
+        displayChar: isHindi ? d.hindiDisplay : d.englishDisplay,
+        type: isHindi ? 'hindi-number' : 'english-number',
+        name: isHindi ? d.hindiName : d.englishName,
       })),
       initialIndex: index,
     });
   };
 
   const renderCard = ({ item, index }) => {
-    const displayNum = isMarathi ? item.marathiDisplay : item.englishDisplay;
-    const name = isMarathi ? item.marathiName : item.englishName;
+    const displayNum = isHindi ? item.hindiDisplay : item.englishDisplay;
+    const name = isHindi ? item.hindiName : item.englishName;
 
     return (
       <TouchableOpacity
@@ -64,8 +64,8 @@ export default function NumberListScreen({ mode = 'english', onSelectNumber, onB
             style={styles.speakerBtn}
             onPress={() => {
               // Word first, then number: "one, 1" / "एक, १"
-              const text = isMarathi ? `${name}, ${displayNum}` : `${name}, ${item.value}`;
-              speakText(text, isMarathi ? 'mr' : 'en');
+              const text = isHindi ? `${name}, ${displayNum}` : `${name}, ${item.value}`;
+              speakText(text, isHindi ? 'hi' : 'en');
             }}
           >
             <Ionicons name="volume-medium" size={16} color="#10B981" />
@@ -93,10 +93,10 @@ export default function NumberListScreen({ mode = 'english', onSelectNumber, onB
         </TouchableOpacity>
         <View style={{ flex: 1, marginLeft: 12 }}>
           <Text style={styles.pageTitle}>
-            {isMarathi ? 'मराठी अंक (१ ते १००)' : 'Numbers (1 to 100)'}
+            {isHindi ? 'हिंदी गिनती (१ से १००)' : 'Numbers (1 to 100)'}
           </Text>
           <Text style={styles.pageSubtitle}>
-            {isMarathi ? 'अंकावर दाबा व गिरवा' : 'Tap any number to trace and practice'}
+            {isHindi ? 'अंक पर दबाएं और लिखने का अभ्यास करें' : 'Tap any number to trace and practice'}
           </Text>
         </View>
       </View>

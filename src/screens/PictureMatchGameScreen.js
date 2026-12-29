@@ -9,7 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { englishLetters } from '../data/englishLetters';
-import { allMarathiLetters } from '../data/marathiLetters';
+import { allHindiLetters } from '../data/hindiLetters';
 import { numbersData } from '../data/numbersData';
 import { speakText } from '../utils/speech';
 import { playPopSound, playSuccessChime } from '../utils/soundEffects';
@@ -19,8 +19,8 @@ export default function PictureMatchGameScreen({
   onAddStar,
   childName = 'Little Champ',
 }) {
-  // Modes: 'marathi' | 'english' | 'counting' | 'spelling'
-  const [gameMode, setGameMode] = useState('marathi');
+  // Modes: 'hindi' | 'english' | 'counting' | 'spelling'
+  const [gameMode, setGameMode] = useState('hindi');
   const [score, setScore] = useState(0);
   const [currentQuestion, setCurrentQuestion] = useState(null);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -34,24 +34,24 @@ export default function PictureMatchGameScreen({
     setIsCorrect(null);
     setPoppedIndices([]);
 
-    if (mode === 'marathi') {
-      const allM = allMarathiLetters;
-      const shuffled = [...allM].sort(() => 0.5 - Math.random());
+    if (mode === 'hindi') {
+      const allH = allHindiLetters.filter((h) => !h.skipQuiz);
+      const shuffled = [...allH].sort(() => 0.5 - Math.random());
       const target = shuffled[0];
       const distractors = shuffled.slice(1, 4);
       const options = [target, ...distractors].sort(() => 0.5 - Math.random());
 
       const q = {
-        prompt: `चित्र ओळखा: ${target.word}`,
+        prompt: `चित्र पहचानो: ${target.word}`,
         imageEmoji: target.emoji,
         correctChar: target.char,
         word: target.word,
         options: options.map((o) => o.char),
-        spoken: `हे चित्र कशाचे आहे? ${target.word}. पहिले अक्षर कोणते?`,
-        lang: 'mr',
+        spoken: `यह चित्र किसका है? ${target.word}. पहला अक्षर कौन सा है?`,
+        lang: 'hi',
       };
       setCurrentQuestion(q);
-      speakText(q.spoken, 'mr');
+      speakText(q.spoken, 'hi');
     } else if (mode === 'english') {
       const shuffled = [...englishLetters].sort(() => 0.5 - Math.random());
       const target = shuffled[0];
@@ -192,12 +192,12 @@ export default function PictureMatchGameScreen({
       if (onAddStar) onAddStar();
 
       const praises =
-        gameMode === 'marathi'
+        gameMode === 'hindi'
           ? [
-              `शाब्बास ${childName}! बरोबर उत्तर!`,
-              `खूप छान ${childName}! एकदम बरोबर!`,
-              `वा! खूप हुशार आहेस तू ${childName}!`,
-              'मस्त! अगदी बरोबर उत्तर!',
+              `शाबाश ${childName}! बिल्कुल सही उत्तर!`,
+              `बहुत बढ़िया ${childName}! एकदम सही!`,
+              `वाह! बहुत होशियार हो तुम ${childName}!`,
+              'कमाल कर दिया! सही जवाब!',
             ]
           : [
               `Super job ${childName}! That is right!`,
@@ -215,12 +215,12 @@ export default function PictureMatchGameScreen({
         }
       };
 
-      speakText(praise, gameMode === 'marathi' ? 'mr' : 'en', advanceToNext);
+      speakText(praise, gameMode === 'hindi' ? 'hi' : 'en', advanceToNext);
       setTimeout(advanceToNext, 2200);
     } else {
       speakText(
-        gameMode === 'marathi' ? 'नाही, पुन्हा प्रयत्न कर!' : 'Oops, try again!',
-        gameMode === 'marathi' ? 'mr' : 'en'
+        gameMode === 'hindi' ? 'नहीं, फिर से कोशिश करो!' : 'Oops, try again!',
+        gameMode === 'hindi' ? 'hi' : 'en'
       );
       setTimeout(() => {
         setSelectedAnswer(null);
@@ -265,16 +265,16 @@ export default function PictureMatchGameScreen({
           contentContainerStyle={styles.modeTabsContent}
         >
           <TouchableOpacity
-            style={[styles.modeTab, gameMode === 'marathi' && styles.modeTabActive]}
-            onPress={() => setGameMode('marathi')}
+            style={[styles.modeTab, gameMode === 'hindi' && styles.modeTabActive]}
+            onPress={() => setGameMode('hindi')}
           >
             <Text
               style={[
                 styles.modeTabText,
-                gameMode === 'marathi' && styles.modeTabTextActive,
+                gameMode === 'hindi' && styles.modeTabTextActive,
               ]}
             >
-              🌸 मराठी चित्र
+              🌸 हिंदी चित्र
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -300,7 +300,7 @@ export default function PictureMatchGameScreen({
                 gameMode === 'counting' && styles.modeTabTextActive,
               ]}
             >
-              🔢 मोजा (Count)
+              🔢 गिनती (Count)
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -402,7 +402,7 @@ export default function PictureMatchGameScreen({
           >
             <Ionicons name="volume-high" size={20} color="#4F46E5" />
             <Text style={styles.listenBtnText}>
-              {gameMode === 'marathi' ? 'प्रश्न ऐका 🔊' : 'Listen Question 🔊'}
+              {gameMode === 'hindi' ? 'प्रश्न सुनें 🔊' : 'Listen Question 🔊'}
             </Text>
           </TouchableOpacity>
         </View>

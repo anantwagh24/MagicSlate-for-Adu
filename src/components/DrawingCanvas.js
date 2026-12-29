@@ -123,7 +123,10 @@ export default function DrawingCanvas({
     if (!text) return 285;
     const str = String(text);
     const lines = str.split('\n');
-    const maxLineLen = Math.max(...lines.map((l) => l.length));
+    // Count base characters (ignoring Devanagari matra/virama combining marks so 'कि'/'क्ष' stay large)
+    const visualLen = (line) =>
+      line.replace(/[\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962-\u0963\u094D]/g, '').length;
+    const maxLineLen = Math.max(...lines.map(visualLen));
 
     // 3 or more lines (e.g. '21\nTWENTY-\nONE')
     if (lines.length >= 3) {
@@ -132,14 +135,14 @@ export default function DrawingCanvas({
       return 44;
     }
 
-    // Single letter/number
-    if (lines.length === 1 && maxLineLen === 1) return 285; // 'A', 'क', '4'
-    if (lines.length === 1 && maxLineLen === 2) return 225; // '10', '99', 'अं'
+    // Single letter/number/akshara
+    if (lines.length === 1 && maxLineLen <= 1) return 270; // 'A', 'क', 'कि', '4'
+    if (lines.length === 1 && maxLineLen === 2) return 215; // '10', '99', 'क्ष', 'अं'
 
     // 2 lines (e.g. '1\nONE', '2\nTWO', '10\nTEN') or 1-line multi-character
-    if (maxLineLen <= 3) return lines.length > 1 ? 110 : 145; // '1\nONE'
-    if (maxLineLen <= 4) return lines.length > 1 ? 95 : 120; // '4\nFOUR'
-    if (maxLineLen <= 5) return lines.length > 1 ? 82 : 100; // '3\nTHREE', '7\nSEVEN'
+    if (maxLineLen <= 3) return lines.length > 1 ? 110 : 145; // '1\nONE', 'सेब'
+    if (maxLineLen <= 4) return lines.length > 1 ? 95 : 120; // '4\nFOUR', 'कमल'
+    if (maxLineLen <= 5) return lines.length > 1 ? 82 : 100; // '3\nTHREE', 'APPLE'
     if (maxLineLen <= 7) return lines.length > 1 ? 68 : 82; // '16\nSIXTEEN', '20\nTWENTY'
     return lines.length > 1 ? 52 : 62; // '17\nSEVENTEEN'
   };

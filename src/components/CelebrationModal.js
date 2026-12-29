@@ -10,6 +10,8 @@ export default function CelebrationModal({
   onNext,
   childName = 'Little Champ',
 }) {
+  const isHindi = language === 'hi' || language === 'hi-IN';
+
   useEffect(() => {
     if (visible) {
       const complimentsEn = [
@@ -18,15 +20,15 @@ export default function CelebrationModal({
         `Awesome tracing ${childName}! Keep it up!`,
         `Fantastic ${childName}! You learned it!`
       ];
-      const complimentsMr = [
-        `खूप छान ${childName}! खूप सुंदर लिहिलं!`,
-        `शाब्बास ${childName}! मस्त काम केलं!`,
-        `वा ${childName}! तीन चांदण्या मिळाल्या!`,
-        `अप्रतिम ${childName}! खूप हुशार आहेस तू!`
+      const complimentsHi = [
+        `बहुत बढ़िया ${childName}! बहुत सुंदर लिखा!`,
+        `शाब्बास ${childName}! कमाल कर दिया!`,
+        `वाह ${childName}! तीन सितारे मिले!`,
+        `अति सुंदर ${childName}! बहुत होशियार हो तुम!`
       ];
-      const list = language === 'mr' ? complimentsMr : complimentsEn;
+      const list = isHindi ? complimentsHi : complimentsEn;
       const praise = list[Math.floor(Math.random() * list.length)];
-      speakText(praise, language);
+      speakText(praise, isHindi ? 'hi' : 'en');
     }
   }, [visible, childName]);
 
@@ -42,23 +44,25 @@ export default function CelebrationModal({
           <Text style={styles.starsRow}>⭐ ⭐ ⭐</Text>
           <Text style={styles.emojiBanner}>🎉 🥳 🎈</Text>
           <Text style={styles.title}>
-            {language === 'mr' ? `शाब्बास ${childName}!` : `Awesome Job, ${childName}!`}
+            {isHindi ? `शाब्बास ${childName}!` : `Awesome Job, ${childName}!`}
           </Text>
           <Text style={styles.subtitle}>
-            {language === 'mr'
-              ? `तू '${letter}' छान गिरवून पूर्ण केले!`
+            {isHindi
+              ? `तुमने '${letter}' बहुत सुंदर लिखा!`
               : `You traced '${letter}' beautifully!`}
           </Text>
 
           <View style={styles.badgeContainer}>
             <Text style={styles.badgeLetter}>{letter}</Text>
-            <Text style={styles.badgeSub}>Mastered! 🏆</Text>
+            <Text style={styles.badgeSub}>
+              {isHindi ? 'शानदार! 🏆' : 'Mastered! 🏆'}
+            </Text>
           </View>
 
           <View style={styles.buttonRow}>
             <TouchableOpacity style={styles.retryBtn} onPress={onClose}>
               <Text style={styles.retryText}>
-                {language === 'mr' ? 'पुन्हा करा 🔄' : 'Practice Again 🔄'}
+                {isHindi ? 'फिर से लिखें 🔄' : 'Practice Again 🔄'}
               </Text>
             </TouchableOpacity>
 
@@ -71,7 +75,7 @@ export default function CelebrationModal({
                 }}
               >
                 <Text style={styles.nextText}>
-                  {language === 'mr' ? 'पुढचे अक्षर ➡️' : 'Next Letter ➡️'}
+                  {isHindi ? 'अगला अक्षर ➡️' : 'Next Letter ➡️'}
                 </Text>
               </TouchableOpacity>
             ) : null}
@@ -159,32 +163,24 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F1F5F9',
     paddingVertical: 14,
-    borderRadius: 18,
+    borderRadius: 16,
     alignItems: 'center',
-    justifyContent: 'center',
   },
   retryText: {
+    color: '#334155',
+    fontWeight: '700',
     fontSize: 14,
-    fontWeight: '800',
-    color: '#475569',
   },
   nextBtn: {
     flex: 1,
-    backgroundColor: '#10B981',
+    backgroundColor: '#4F46E5',
     paddingVertical: 14,
-    borderRadius: 18,
+    borderRadius: 16,
     alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#10B981',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 4,
   },
   nextText: {
-    fontSize: 14,
-    fontWeight: '800',
     color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 14,
   },
 });
-

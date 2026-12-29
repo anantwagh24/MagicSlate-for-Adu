@@ -18,16 +18,29 @@ export default function HomeScreen({ onNavigate, profile, onOpenProfile }) {
 
   const menuItems = [
     {
-      id: 'marathi',
-      title: 'मराठी मुळाक्षरे',
-      subtitle: 'स्वर आणि व्यंजने गिरवा (५२ वर्ण)',
+      id: 'hindi',
+      title: 'हिंदी वर्णमाला',
+      subtitle: 'स्वर, व्यंजन व संयुक्त अक्षर (५२ वर्ण)',
       emoji: '🌺',
       gradient: '#F43F5E',
       lightBg: '#FFE4E6',
-      badge: '५२ मुळाक्षरे',
+      badge: '५२ वर्णमाला',
       onPress: () => {
-        speakText('मराठी मुळाक्षरे', 'mr');
-        onNavigate('marathi-list');
+        speakText('हिंदी वर्णमाला', 'hi');
+        onNavigate('hindi-list');
+      },
+    },
+    {
+      id: 'barakhadi',
+      title: 'हिंदी बारहखड़ी',
+      subtitle: 'क, का, कि, की — मात्रा अभ्यास',
+      emoji: '🪷',
+      gradient: '#DB2777',
+      lightBg: '#FCE7F3',
+      badge: '१२ मात्राएँ',
+      onPress: () => {
+        speakText('हिंदी बारहखड़ी', 'hi');
+        onNavigate('barakhadi');
       },
     },
     {
@@ -70,16 +83,42 @@ export default function HomeScreen({ onNavigate, profile, onOpenProfile }) {
       },
     },
     {
-      id: 'marathi-numbers',
-      title: 'मराठी अंक १ ते १००',
-      subtitle: 'मराठी अंक गिरवा आणि म्हणा',
+      id: 'hindi-numbers',
+      title: 'हिंदी गिनती १ से १००',
+      subtitle: 'हिंदी अंक लिखें और बोलें',
       emoji: '🚩',
       gradient: '#F59E0B',
       lightBg: '#FEF3C7',
       badge: '१ - १००',
       onPress: () => {
-        speakText('मराठी अंक एक ते शंभर', 'mr');
-        onNavigate('numbers-list', { mode: 'marathi' });
+        speakText('हिंदी गिनती एक से सौ', 'hi');
+        onNavigate('numbers-list', { mode: 'hindi' });
+      },
+    },
+    {
+      id: 'tables',
+      title: 'Tables 1–20 • पहाड़े',
+      subtitle: 'Multiplication Tables in English & Hindi',
+      emoji: '✖️',
+      gradient: '#0284C7',
+      lightBg: '#E0F2FE',
+      badge: '1st – 4th Std',
+      onPress: () => {
+        speakText('Tables 1 to 20', 'en');
+        onNavigate('tables');
+      },
+    },
+    {
+      id: 'vocabulary',
+      title: 'Picture Words • शब्द ज्ञान',
+      subtitle: 'Fruits, Animals, Colors & More',
+      emoji: '🦁',
+      gradient: '#0D9488',
+      lightBg: '#CCFBF1',
+      badge: 'English + हिंदी',
+      onPress: () => {
+        speakText('Picture Words in English and Hindi', 'en');
+        onNavigate('vocabulary');
       },
     },
     {
@@ -98,7 +137,7 @@ export default function HomeScreen({ onNavigate, profile, onOpenProfile }) {
     {
       id: 'picture-match',
       title: 'Picture Match Quiz',
-      subtitle: 'Match pictures & count stars!',
+      subtitle: 'Match pictures, count & spell!',
       emoji: '🧩',
       gradient: '#F97316',
       lightBg: '#FFEDD5',

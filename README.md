@@ -1,6 +1,6 @@
-# 🎨 Magic Slate - Learn & Trace
+# 🎨 Magic Slate - Learn & Trace (Hindi & English Edition)
 
-A cheerful, ad-free, child-safe mobile learning & tracing app built with **Expo (SDK 58) & React Native** for kids from **Kindergarten to 4th Standard** to practice **Marathi मुळाक्षरे (52 letters)**, **English Alphabets (A–Z / a–z)**, **Numbers (1–100)**, and **Number Spellings (ONE–ONE HUNDRED)** with finger tracing, Indian English & Marathi audio phonics, and interactive games.
+A cheerful, ad-free, child-safe mobile learning & tracing app built with **Expo (SDK 58) & React Native** for kids from **Kindergarten to 4th Standard** to practice **Hindi वर्णमाला & बारहखड़ी**, **English Alphabets (A–Z / a–z)**, **Numbers & Spellings (1–100)**, **Multiplication Tables (1–20 / पहाड़े)**, and **Bilingual Picture Vocabulary** with finger tracing, Indian English & Hindi audio phonics, and interactive games.
 
 ---
 
@@ -59,23 +59,29 @@ npx eas-cli build -p android --profile production
 
 ## 📱 Features
 
-1. **🌺 मराठी मुळाक्षरे (52-Letter Updated Varnamala)**
-   - **१४ स्वर (Vowels):** अ ते औ (including ॲ and ऑ)
-   - **२ स्वरादी:** अं, अः
-   - **३४ व्यंजने:** क ते ळ
-   - **२ विशेष संयुक्त व्यंजने:** क्ष, ज्ञ
-2. **🔤 English Alphabets (A–Z & a–z)**
+1. **🌺 हिंदी वर्णमाला (52-Letter Hindi Varnamala)**
+   - **११ स्वर (Vowels):** अ से औ
+   - **२ अयोगवाह:** अं, अः
+   - **३३ व्यंजन:** क से ह
+   - **६ संयुक्त व अतिरिक्त:** क्ष, त्र, ज्ञ, श्र, ड़, ढ़
+2. **🪷 हिंदी बारहखड़ी (Hindi Barakhadi)**
+   - Complete 12-matra syllable practice (`क, का, कि, की...`) for every consonant with one-tap Hindi audio and finger tracing.
+3. **🔤 English Alphabets (A–Z & a–z)**
    - Separate **CAPITAL** and **small** tracing modes with picture associations and Indian English (`en-IN`) phonics.
-3. **🔢 Numbers 1–100 & मराठी अंक १–१००**
+4. **🔢 Numbers 1–100 & हिंदी गिनती १–१००**
    - Range filters (`1-20`, `21-40`, `41-60`, `61-80`, `81-100`, `All`) with guided tracing.
-4. **✍️ Number Spellings (1 to 100)**
+5. **✍️ Number Spellings (1 to 100)**
    - Trace numeral + spelling (`1` / `ONE` or `1` / `one`) with in-slate `CAPITAL` / `small` tabs and letter-by-letter audio spelling.
-5. **🎈 Balloon Pop Game & 🧩 Picture Match Quiz**
-   - Interactive **Tap-to-Pop** counting quiz with rising musical chimes, Marathi/English picture matching, and Number Spelling quiz.
-6. **🎨 Magic Drawing Pad**
+6. **✖️ Tables 1–20 • पहाड़े १ से २० (Class 1–4)**
+   - Multiplication tables in both English (*"2 ones are 2"*) and traditional Hindi (*"दो एकम दो"*) with row-by-row and full-table audio.
+7. **🦁 Picture Words • शब्द ज्ञान (English + हिंदी)**
+   - Bilingual picture flashcards for Fruits, Animals, Vegetables, Colors, Shapes, and Vehicles with bilingual speech & word tracing.
+8. **🎈 Balloon Pop Game & 🧩 Picture Match Quiz**
+   - Interactive **Tap-to-Pop** counting quiz with rising musical chimes, Hindi/English picture matching, and Number Spelling quiz.
+9. **🎨 Magic Drawing Pad**
    - Freestyle slate with 11 crayon colors, 3 stroke sizes, eraser, and optional sparkle trails.
-7. **🛡️ Child-Safe & COPPA Compliant**
-   - Zero ads, zero in-app purchases, zero analytics, and optional local-only nickname profile (`AsyncStorage`).
+10. **🛡️ Child-Safe & COPPA Compliant**
+    - Zero ads, zero in-app purchases, zero analytics, and optional local-only nickname profile (`AsyncStorage`).
 
 ---
 
@@ -90,7 +96,7 @@ npx eas-cli build -p android --profile production
 ├── assets/                           # App icons, feature-graphic.png & Play Store screenshots
 └── src/
     ├── components/                   # DrawingCanvas, ColorPicker, CelebrationModal, ProfileModal
-    ├── data/                         # englishLetters, marathiLetters (52), numbersData (1-100)
-    ├── screens/                      # Home, AlphabetList, NumberList, NumberSpellings, Tracing, Games
-    └── utils/                        # speech (en-IN / mr-IN), soundEffects, rewards, userProfile
+    ├── data/                         # englishLetters, hindiLetters (52 + Barakhadi), numbersData, vocabularyData
+    ├── screens/                      # Home, AlphabetList, Barakhadi, NumberList, NumberSpellings, Tables, Vocabulary, Tracing, Games
+    └── utils/                        # speech (en-IN / hi-IN), soundEffects, rewards, userProfile
 ```

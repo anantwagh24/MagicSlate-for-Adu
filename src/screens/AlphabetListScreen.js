@@ -11,34 +11,34 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { englishLetters } from '../data/englishLetters';
 import {
-  marathiVowels,
-  marathiSwaradi,
-  marathiConsonants,
-  marathiSpecialConsonants,
-  allMarathiLetters,
-} from '../data/marathiLetters';
+  hindiVowels,
+  hindiAyogvah,
+  hindiConsonants,
+  hindiSanyuktAndExtra,
+  allHindiLetters,
+} from '../data/hindiLetters';
 import { speakText } from '../utils/speech';
 
 export default function AlphabetListScreen({ type = 'english', onSelectLetter, onBack }) {
-  const isMarathi = type === 'marathi';
+  const isHindi = type === 'hindi';
 
   // Tabs
   const [englishCase, setEnglishCase] = useState('upper'); // 'upper' | 'lower'
-  const [marathiCategory, setMarathiCategory] = useState('all'); // 'all' | 'vowels' | 'swaradi' | 'consonants' | 'special'
+  const [hindiCategory, setHindiCategory] = useState('all'); // 'all' | 'vowels' | 'ayogvah' | 'consonants' | 'sanyukt'
 
   let data = [];
-  if (isMarathi) {
-    if (marathiCategory === 'vowels') data = marathiVowels;
-    else if (marathiCategory === 'swaradi') data = marathiSwaradi;
-    else if (marathiCategory === 'consonants') data = marathiConsonants;
-    else if (marathiCategory === 'special') data = marathiSpecialConsonants;
-    else data = allMarathiLetters;
+  if (isHindi) {
+    if (hindiCategory === 'vowels') data = hindiVowels;
+    else if (hindiCategory === 'ayogvah') data = hindiAyogvah;
+    else if (hindiCategory === 'consonants') data = hindiConsonants;
+    else if (hindiCategory === 'sanyukt') data = hindiSanyuktAndExtra;
+    else data = allHindiLetters;
   } else {
     data = englishLetters;
   }
 
   const handleCardPress = (item, index) => {
-    const char = isMarathi
+    const char = isHindi
       ? item.char
       : englishCase === 'upper'
       ? item.char
@@ -47,18 +47,18 @@ export default function AlphabetListScreen({ type = 'english', onSelectLetter, o
     onSelectLetter({
       ...item,
       displayChar: char,
-      type: isMarathi ? 'marathi' : 'english',
+      type: isHindi ? 'hindi' : 'english',
       itemsList: data.map((d) => ({
         ...d,
-        displayChar: isMarathi ? d.char : englishCase === 'upper' ? d.char : d.lower,
-        type: isMarathi ? 'marathi' : 'english',
+        displayChar: isHindi ? d.char : englishCase === 'upper' ? d.char : d.lower,
+        type: isHindi ? 'hindi' : 'english',
       })),
       initialIndex: index,
     });
   };
 
   const renderCard = ({ item, index }) => {
-    const char = isMarathi
+    const char = isHindi
       ? item.char
       : englishCase === 'upper'
       ? item.char
@@ -74,7 +74,7 @@ export default function AlphabetListScreen({ type = 'english', onSelectLetter, o
           <Text style={styles.emojiText}>{item.emoji}</Text>
           <TouchableOpacity
             style={styles.speakerBtn}
-            onPress={() => speakText(item.phonetic || char, isMarathi ? 'mr' : 'en')}
+            onPress={() => speakText(item.phonetic || char, isHindi ? 'hi' : 'en')}
           >
             <Ionicons name="volume-medium" size={18} color="#6366F1" />
           </TouchableOpacity>
@@ -101,86 +101,86 @@ export default function AlphabetListScreen({ type = 'english', onSelectLetter, o
         </TouchableOpacity>
         <View style={{ flex: 1, marginLeft: 12 }}>
           <Text style={styles.pageTitle}>
-            {isMarathi ? 'मराठी मुळाक्षरे' : 'English Alphabets'}
+            {isHindi ? 'हिंदी वर्णमाला' : 'English Alphabets'}
           </Text>
           <Text style={styles.pageSubtitle}>
-            {isMarathi ? 'अक्षरावर दाबा आणि गिरवा' : 'Tap any letter to trace & learn'}
+            {isHindi ? 'अक्षर पर दबाएं और लिखने का अभ्यास करें' : 'Tap any letter to trace & learn'}
           </Text>
         </View>
       </View>
 
       {/* Tabs */}
       <View style={styles.tabBarWrapper}>
-        {isMarathi ? (
+        {isHindi ? (
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={styles.marathiTabsScroll}
-            contentContainerStyle={styles.marathiTabsContent}
+            style={styles.hindiTabsScroll}
+            contentContainerStyle={styles.hindiTabsContent}
           >
             <TouchableOpacity
-              style={[styles.scrollTab, marathiCategory === 'all' && styles.tabActive]}
-              onPress={() => setMarathiCategory('all')}
+              style={[styles.scrollTab, hindiCategory === 'all' && styles.tabActive]}
+              onPress={() => setHindiCategory('all')}
             >
               <Text
                 style={[
                   styles.tabText,
-                  marathiCategory === 'all' && styles.tabTextActive,
+                  hindiCategory === 'all' && styles.tabTextActive,
                 ]}
               >
-                🌸 सर्व (५२)
+                🌸 सभी (५२)
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.scrollTab, marathiCategory === 'vowels' && styles.tabActive]}
-              onPress={() => setMarathiCategory('vowels')}
+              style={[styles.scrollTab, hindiCategory === 'vowels' && styles.tabActive]}
+              onPress={() => setHindiCategory('vowels')}
             >
               <Text
                 style={[
                   styles.tabText,
-                  marathiCategory === 'vowels' && styles.tabTextActive,
+                  hindiCategory === 'vowels' && styles.tabTextActive,
                 ]}
               >
-                🔤 स्वर (१४)
+                🔤 स्वर (११)
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.scrollTab, marathiCategory === 'swaradi' && styles.tabActive]}
-              onPress={() => setMarathiCategory('swaradi')}
+              style={[styles.scrollTab, hindiCategory === 'ayogvah' && styles.tabActive]}
+              onPress={() => setHindiCategory('ayogvah')}
             >
               <Text
                 style={[
                   styles.tabText,
-                  marathiCategory === 'swaradi' && styles.tabTextActive,
+                  hindiCategory === 'ayogvah' && styles.tabTextActive,
                 ]}
               >
-                🪷 स्वरादी (२)
+                🪷 अयोगवाह (२)
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.scrollTab, marathiCategory === 'consonants' && styles.tabActive]}
-              onPress={() => setMarathiCategory('consonants')}
+              style={[styles.scrollTab, hindiCategory === 'consonants' && styles.tabActive]}
+              onPress={() => setHindiCategory('consonants')}
             >
               <Text
                 style={[
                   styles.tabText,
-                  marathiCategory === 'consonants' && styles.tabTextActive,
+                  hindiCategory === 'consonants' && styles.tabTextActive,
                 ]}
               >
-                ✍️ व्यंजने (३४)
+                ✍️ व्यंजन (३३)
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.scrollTab, marathiCategory === 'special' && styles.tabActive]}
-              onPress={() => setMarathiCategory('special')}
+              style={[styles.scrollTab, hindiCategory === 'sanyukt' && styles.tabActive]}
+              onPress={() => setHindiCategory('sanyukt')}
             >
               <Text
                 style={[
                   styles.tabText,
-                  marathiCategory === 'special' && styles.tabTextActive,
+                  hindiCategory === 'sanyukt' && styles.tabTextActive,
                 ]}
               >
-                ⭐ विशेष संयुक्त (२)
+                ⭐ संयुक्त व अतिरिक्त (६)
               </Text>
             </TouchableOpacity>
           </ScrollView>
@@ -262,13 +262,13 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E2E8F0',
     justifyContent: 'center',
   },
-  marathiTabsScroll: {
+  hindiTabsScroll: {
     height: 52,
     maxHeight: 52,
     flexGrow: 0,
     flexShrink: 0,
   },
-  marathiTabsContent: {
+  hindiTabsContent: {
     paddingHorizontal: 16,
     alignItems: 'center',
     flexDirection: 'row',

@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { englishLetters } from '../data/englishLetters';
-import { allMarathiLetters } from '../data/marathiLetters';
+import { allHindiLetters } from '../data/hindiLetters';
 import { numbersData } from '../data/numbersData';
 import { speakText } from '../utils/speech';
 
@@ -28,7 +28,7 @@ const BALLOON_COLORS = [
 ];
 
 export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'Little Champ' }) {
-  const [gameMode, setGameMode] = useState('marathi'); // 'marathi' | 'english' | 'numbers'
+  const [gameMode, setGameMode] = useState('hindi'); // 'hindi' | 'english' | 'numbers'
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [currentTarget, setCurrentTarget] = useState(null);
@@ -39,12 +39,14 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
   // Generate round
   const generateNewRound = (mode = gameMode) => {
     let pool = [];
-    if (mode === 'marathi') {
-      pool = allMarathiLetters.map(m => ({
-        display: m.char,
-        spoken: m.phonetic || m.char,
-        lang: 'mr'
-      }));
+    if (mode === 'hindi') {
+      pool = allHindiLetters
+        .filter((h) => !h.skipQuiz)
+        .map((m) => ({
+          display: m.char,
+          spoken: m.phonetic || m.char,
+          lang: 'hi',
+        }));
     } else if (mode === 'english') {
       pool = englishLetters.map(e => ({
         display: e.char,
@@ -78,8 +80,8 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
 
     // Speak prompt
     setTimeout(() => {
-      if (mode === 'marathi') {
-        speakText(`${childName}, '${target.display}' चा फुगा फोड!`, 'mr');
+      if (mode === 'hindi') {
+        speakText(`${childName}, '${target.display}' वाला गुब्बारा फोड़ो!`, 'hi');
       } else if (mode === 'numbers') {
         speakText(`${childName}, pop number ${target.display}!`, 'en');
       } else {
@@ -106,8 +108,8 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
       });
       if (onAddStar) onAddStar();
 
-      const praises = gameMode === 'marathi'
-        ? [`शाब्बास ${childName}!`, 'मस्त काम!', `खूप छान ${childName}!`, 'वा! अगदी बरोबर!']
+      const praises = gameMode === 'hindi'
+        ? [`शाबाश ${childName}!`, 'बहुत बढ़िया!', `बहुत खूब ${childName}!`, 'वाह! बिल्कुल सही!']
         : [`Superb ${childName}!`, 'Yay! You got it!', `Great job ${childName}!`, 'Awesome pop!'];
       const randomPraise = praises[Math.floor(Math.random() * praises.length)];
 
@@ -120,14 +122,14 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
         }
       };
 
-      speakText(randomPraise, gameMode === 'marathi' ? 'mr' : 'en', advanceToNext);
+      speakText(randomPraise, gameMode === 'hindi' ? 'hi' : 'en', advanceToNext);
       setTimeout(advanceToNext, 2500);
     } else {
       // Wrong balloon
       setPopFeedback({ text: 'Oops! Try again! 🎈', color: '#EF4444' });
       speakText(
-        gameMode === 'marathi' ? 'अरेरे, पुन्हा प्रयत्न कर!' : 'Oops, try again!',
-        gameMode === 'marathi' ? 'mr' : 'en'
+        gameMode === 'hindi' ? 'अरे! फिर से कोशिश करो!' : 'Oops, try again!',
+        gameMode === 'hindi' ? 'hi' : 'en'
       );
       setTimeout(() => {
         setPopFeedback(null);
@@ -146,11 +148,11 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
         {/* Mode Selector */}
         <View style={styles.modeTabs}>
           <TouchableOpacity
-            style={[styles.modeTab, gameMode === 'marathi' && styles.modeTabActive]}
-            onPress={() => setGameMode('marathi')}
+            style={[styles.modeTab, gameMode === 'hindi' && styles.modeTabActive]}
+            onPress={() => setGameMode('hindi')}
           >
-            <Text style={[styles.modeTabText, gameMode === 'marathi' && styles.modeTabTextActive]}>
-              🌺 मराठी
+            <Text style={[styles.modeTabText, gameMode === 'hindi' && styles.modeTabTextActive]}>
+              🌺 हिंदी
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -181,8 +183,8 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
       {/* Target Mission Banner */}
       <View style={styles.missionCard}>
         <Text style={styles.missionSub}>
-          {gameMode === 'marathi'
-            ? 'खालीलपैकी हे अक्षर असणारा फुगा फोड 🎈:'
+          {gameMode === 'hindi'
+            ? 'नीचे दिए अक्षर वाला गुब्बारा फोड़ो 🎈:'
             : 'Find & pop the balloon with 🎈:'}
         </Text>
         <TouchableOpacity
@@ -190,10 +192,10 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
           onPress={() => {
             if (currentTarget) {
               speakText(
-                gameMode === 'marathi'
-                  ? `'${currentTarget.display}' शोधा`
+                gameMode === 'hindi'
+                  ? `'${currentTarget.display}' खोजो`
                   : `Find letter ${currentTarget.display}`,
-                gameMode === 'marathi' ? 'mr' : 'en'
+                gameMode === 'hindi' ? 'hi' : 'en'
               );
             }
           }}
@@ -242,17 +244,17 @@ export default function BalloonPopGameScreen({ onBack, onAddStar, childName = 'L
           onPress={() => {
             if (currentTarget) {
               speakText(
-                gameMode === 'marathi'
-                  ? `'${currentTarget.display}' चा फुगा फोड!`
+                gameMode === 'hindi'
+                  ? `'${currentTarget.display}' वाला गुब्बारा फोड़ो!`
                   : `Pop letter ${currentTarget.display}!`,
-                gameMode === 'marathi' ? 'mr' : 'en'
+                gameMode === 'hindi' ? 'hi' : 'en'
               );
             }
           }}
         >
           <Ionicons name="volume-high" size={22} color="#FFFFFF" />
           <Text style={styles.repeatSoundText}>
-            {gameMode === 'marathi' ? 'पुन्हा ऐका 🔊' : 'Listen Again 🔊'}
+            {gameMode === 'hindi' ? 'फिर से सुनें 🔊' : 'Listen Again 🔊'}
           </Text>
         </TouchableOpacity>
 

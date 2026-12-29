@@ -31,8 +31,11 @@ export default function TracingScreen({
   const [spellingCasing, setSpellingCasing] = useState(item.casing || 'capital');
 
   const currentItem = itemsList[currentIndex] || item;
-  const isMarathi =
-    currentItem.type === 'marathi' || currentItem.type === 'marathi-number';
+  const isHindi =
+    currentItem.type === 'hindi' ||
+    currentItem.type === 'hindi-number' ||
+    currentItem.type === 'barakhadi' ||
+    currentItem.type === 'vocab-hi';
   const isSpelling = currentItem.type === 'number-spelling';
   const activeSpelling = isSpelling
     ? spellingCasing === 'capital'
@@ -67,10 +70,14 @@ export default function TracingScreen({
   const playAudioPrompt = () => {
     if (currentItem.type === 'number-spelling') {
       speakSpelling(currentItem.value, activeSpelling);
-    } else if (currentItem.type === 'marathi') {
-      speakText(currentItem.phonetic || currentItem.char, 'mr');
-    } else if (currentItem.type === 'marathi-number') {
-      speakText(`${currentItem.name}, ${currentItem.displayChar}`, 'mr');
+    } else if (currentItem.type === 'hindi' || currentItem.type === 'barakhadi') {
+      speakText(currentItem.phonetic || currentItem.char, 'hi');
+    } else if (currentItem.type === 'vocab-hi') {
+      speakText(currentItem.phonetic || currentItem.displayChar, 'hi');
+    } else if (currentItem.type === 'vocab-en') {
+      speakText(currentItem.phonetic || currentItem.displayChar, 'en');
+    } else if (currentItem.type === 'hindi-number') {
+      speakText(`${currentItem.name}, ${currentItem.displayChar}`, 'hi');
     } else if (currentItem.type === 'english-number') {
       speakText(`${currentItem.name}, ${currentItem.value}`, 'en');
     } else {
@@ -85,7 +92,7 @@ export default function TracingScreen({
     } else {
       Alert.alert(
         'Congratulations! 🌟',
-        isMarathi ? `अभिनंदन ${childName}! तू सगळे पूर्ण केलेस!` : `Hooray ${childName}! You finished the whole set!`
+        isHindi ? `बधाई हो ${childName}! तुमने पूरा सेट पूरा कर लिया!` : `Hooray ${childName}! You finished the whole set!`
       );
     }
   };
@@ -234,7 +241,7 @@ export default function TracingScreen({
         visible={showCelebration}
         onClose={() => setShowCelebration(false)}
         letter={letterHeading}
-        language={isMarathi ? 'mr' : 'en'}
+        language={isHindi ? 'hi' : 'en'}
         onNext={currentIndex < itemsList.length - 1 ? handleNext : null}
         childName={childName}
       />
